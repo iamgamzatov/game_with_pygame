@@ -9,7 +9,7 @@ class Player(pygame.sprite.Sprite):
    
     def __init__(self, x, y, all_sprites, bullets, shoot_sound, fon):
         super().__init__()
-        img = pygame.image.load('1.png')
+        img = pygame.image.load('./bg_player/1.png')
         self.image = pygame.transform.scale(img, (300, 300))
 
         self.rect = self.image.get_rect()
@@ -68,7 +68,7 @@ class Player(pygame.sprite.Sprite):
 class Enemy(pygame.sprite.Sprite):  
     def __init__(self, screen_width):
         super().__init__()
-        vrag_img = random.choice(['vrag1.png', 'vrag2.png', 'vrag3.png'])
+        vrag_img = random.choice(['./vrag/vrag1.png', './vrag/vrag2.png', './vrag/vrag3.png'])
 
         img = pygame.image.load(vrag_img)
         self.image = pygame.transform.scale(img, (100, 100))
@@ -91,7 +91,7 @@ class Enemy(pygame.sprite.Sprite):
 class Bullet(pygame.sprite.Sprite):
     def __init__(self, x, y):
         super().__init__()
-        img_png = random.choice(['3.png', '4.png'])
+        img_png = random.choice(['./bg_player/3.png', './bg_player/4.png'])
         img = pygame.image.load(img_png)
         self.image = pygame.transform.scale(img, (100, 100))
 
@@ -133,9 +133,9 @@ class Game:
 
         base_dir = os.path.dirname(os.path.abspath(__file__))
 
-        sound_path = os.path.join(base_dir, 'ekh.mp3')
+        sound_path = os.path.join(base_dir, './music/ekh.mp3')
 
-        fon_path = os.path.join(base_dir, 'fon.mp3')
+        fon_path = os.path.join(base_dir, './music/fon.mp3')
         try:
 
             self.shoot_sound = pygame.mixer.Sound(sound_path)
@@ -149,7 +149,7 @@ class Game:
             self.shoot_sound = None
             self.fon = None
 
-        bg_path = os.path.join(base_dir, 'bg.jpg')
+        bg_path = os.path.join(base_dir, './bg_player/bg.jpg')
         img_bg = pygame.image.load(bg_path)
         self.background = pygame.transform.scale(img_bg, (self.screen_width, self.screen_height))
 
@@ -267,6 +267,6 @@ class Game:
 
 
 if __name__ == "__main__":
-    duration = 5  
+    duration = 30
     game = Game(duration)
     game.run()

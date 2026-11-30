@@ -1,7 +1,2 @@
-lesson.py
-task2.py
-урок1
-game_with_function.py
-урок2
-class.py
-game.py
+venv/
+__pycache__/
